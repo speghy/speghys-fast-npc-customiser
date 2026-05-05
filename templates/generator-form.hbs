@@ -1,0 +1,110 @@
+<form id="npc-gen-form" class="npc-gen-dialog">
+  <div class="target-npc">
+    🎯 <strong>{{localize "NPCGEN.Form.TargetNPC"}}</strong> {{npcName}}
+  </div>
+  
+  <!-- ПРЕСЕТЫ -->
+  <div class="section">
+    <h3>💾 {{localize "NPCGEN.Form.Presets"}}</h3>
+    <div class="form-group">
+      <label>{{localize "NPCGEN.Form.LoadPreset"}}</label>
+      <div class="table-row">
+        <select id="preset-select">
+          <option value="">{{localize "NPCGEN.Form.SelectPreset"}}</option>
+          {{#each presets}}
+          <option value="{{this}}">{{this}}</option>
+          {{/each}}
+        </select>
+        <button type="button" id="load-preset-btn" class="add-table-btn">📂 {{localize "NPCGEN.Form.LoadBtn"}}</button>
+        <button type="button" id="delete-preset-btn" class="remove-row">🗑️</button>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>{{localize "NPCGEN.Form.SavePreset"}}</label>
+      <div class="table-row">
+        <input type="text" id="new-preset-name" placeholder="{{localize 'NPCGEN.Form.PresetName'}}">
+        <button type="button" id="save-preset-btn" class="add-table-btn">💾 {{localize "NPCGEN.Form.SaveBtn"}}</button>
+      </div>
+    </div>
+  </div>
+  
+  <div class="section">
+    <h3>🏷️ {{localize "NPCGEN.Form.NameTables"}}</h3>
+    <div id="name-fields" class="table-section">
+      {{#each nameTables}}
+      <div class="table-row">
+        <input type="text" name="nameTables.{{@index}}.uuid" value="{{uuid}}" placeholder="{{localize 'NPCGEN.Form.TablePlaceholder'}}">
+        <button type="button" class="remove-row" {{#if @first}}disabled{{/if}}>✖</button>
+      </div>
+      {{/each}}
+    </div>
+    <button type="button" class="add-table-btn" data-section="name">{{localize "NPCGEN.Form.AddTable"}}</button>
+  </div>
+  
+  <div class="section">
+    <h3>👁️ {{localize "NPCGEN.Form.AppearanceTables"}}</h3>
+    <div id="appearance-fields" class="table-section">
+      {{#each appearanceTables}}
+      <div class="table-row">
+        <input type="text" name="appearanceTables.{{@index}}.prefix" value="{{prefix}}" placeholder="{{localize 'NPCGEN.Form.PrefixPlaceholder'}}">
+        <input type="text" name="appearanceTables.{{@index}}.uuid" value="{{uuid}}" placeholder="{{localize 'NPCGEN.Form.TablePlaceholder'}}">
+        <button type="button" class="remove-row" {{#if @first}}disabled{{/if}}>✖</button>
+      </div>
+      {{/each}}
+    </div>
+    <button type="button" class="add-table-btn" data-section="appearance">{{localize "NPCGEN.Form.AddTable"}}</button>
+  </div>
+  
+  <div class="section">
+    <h3>🎭 {{localize "NPCGEN.Form.PersonalityTables"}}</h3>
+    <div id="personality-fields" class="table-section">
+      {{#each personalityTables}}
+      <div class="table-row">
+        <input type="text" name="personalityTables.{{@index}}.prefix" value="{{prefix}}" placeholder="{{localize 'NPCGEN.Form.PrefixPlaceholder'}}">
+        <input type="text" name="personalityTables.{{@index}}.uuid" value="{{uuid}}" placeholder="{{localize 'NPCGEN.Form.TablePlaceholder'}}">
+        <button type="button" class="remove-row" {{#if @first}}disabled{{/if}}>✖</button>
+      </div>
+      {{/each}}
+    </div>
+    <button type="button" class="add-table-btn" data-section="personality">{{localize "NPCGEN.Form.AddTable"}}</button>
+  </div>
+  
+  <div class="section">
+    <h3>💰 {{localize "NPCGEN.Form.Currency"}}</h3>
+    <div class="currency-row">
+      <label>🪙 {{localize "NPCGEN.Form.Gold"}}</label>
+      <input type="number" name="goldMin" value="{{goldMin}}" placeholder="min">
+      <span>—</span>
+      <input type="number" name="goldMax" value="{{goldMax}}" placeholder="max">
+    </div>
+    <div class="currency-row">
+      <label>⚪ {{localize "NPCGEN.Form.Silver"}}</label>
+      <input type="number" name="silverMin" value="{{silverMin}}" placeholder="min">
+      <span>—</span>
+      <input type="number" name="silverMax" value="{{silverMax}}" placeholder="max">
+    </div>
+    <div class="currency-row">
+      <label>🟤 {{localize "NPCGEN.Form.Copper"}}</label>
+      <input type="number" name="copperMin" value="{{copperMin}}" placeholder="min">
+      <span>—</span>
+      <input type="number" name="copperMax" value="{{copperMax}}" placeholder="max">
+    </div>
+  </div>
+  
+  <div class="section">
+    <h3>⚔️ {{localize "NPCGEN.Form.GearTables"}}</h3>
+    <div id="gear-fields" class="table-section">
+      {{#each gearTables}}
+      <div class="table-row">
+        <input type="text" name="gearTables.{{@index}}.uuid" value="{{uuid}}" placeholder="{{localize 'NPCGEN.Form.TablePlaceholder'}}">
+        <label>{{localize "NPCGEN.Form.Rolls"}}</label>
+        <input type="number" name="gearTables.{{@index}}.rollCount" value="{{rollCount}}" min="1" max="10" class="roll-input">
+        <button type="button" class="remove-row" {{#if @first}}disabled{{/if}}>✖</button>
+      </div>
+      {{/each}}
+    </div>
+    <button type="button" class="add-table-btn" data-section="gear">{{localize "NPCGEN.Form.AddTable"}}</button>
+  </div>
+  
+  <button type="submit" class="generate-btn">🎲 {{localize "NPCGEN.Form.GenerateBtn"}}</button>
+</form>

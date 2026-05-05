@@ -1,3 +1,76 @@
 {
-    "MODULE.hello": "hello"
+  "NPCGEN": {
+    "Settings": {
+      "GMOnly": {
+        "Name": "GM Only",
+        "Hint": "Only the Game Master can see and use NPC Generator buttons in token HUD."
+      },
+      "ShowGenerateButton": {
+        "Name": "Show Generate Button",
+        "Hint": "Show the Generate NPC button in token HUD."
+      },
+      "ShowSaveButton": {
+        "Name": "Show Save Button",
+        "Hint": "Show the Save to Actors button in token HUD."
+      },
+      "Language": {
+        "Name": "Language",
+        "Hint": "Choose the language for NPC Generator forms and notifications.",
+        "Auto": "Auto (System Language)",
+        "En": "English",
+        "Ru": "Russian"
+      }
+    },
+    "Form": {
+      "Title": "NPC Generator",
+      "TargetNPC": "Target NPC:",
+      "Presets": "Presets",
+      "LoadPreset": "Load Preset:",
+      "SelectPreset": "-- Select preset --",
+      "SavePreset": "Save Current as Preset:",
+      "PresetName": "Preset name",
+      "LoadBtn": "Load",
+      "SaveBtn": "Save",
+      "DeleteBtn": "Delete",
+      "NameTables": "Name Tables",
+      "AppearanceTables": "Appearance Tables",
+      "PersonalityTables": "Personality Tables",
+      "Currency": "Currency",
+      "Gold": "Gold (GP)",
+      "Silver": "Silver (SP)",
+      "Copper": "Copper (CP)",
+      "GearTables": "Gear/Loot Tables",
+      "Rolls": "Rolls:",
+      "AddTable": "+ Add Table",
+      "GenerateBtn": "Generate Everything",
+      "PrefixPlaceholder": "Prefix (e.g. Eyes:)",
+      "TablePlaceholder": "Table UUID/ID/Name",
+      "BioAppearance": "Appearance",
+      "BioPersonality": "Personality"
+    },
+    "SaveDialog": {
+      "Title": "Save NPC to Actors",
+      "Folder": "Folder:",
+      "RootFolder": "-- Root (no folder) --",
+      "CopyTokenArt": "Copy token art to actor",
+      "UpdatePrototype": "Update prototype token appearance",
+      "LinkToken": "Link copied token to new actor",
+      "SaveBtn": "Save",
+      "Cancel": "Cancel"
+    },
+    "Notifications": {
+      "Generated": "Generated!",
+      "Saved": "saved to actors!",
+      "CurrencyAdded": "Currency:",
+      "ItemsAdded": "items added",
+      "PresetSaved": "Preset saved!",
+      "PresetLoaded": "Preset loaded!",
+      "PresetDeleted": "Preset deleted!",
+      "SelectPresetToLoad": "Select a preset to load",
+      "EnterPresetName": "Enter preset name",
+      "SelectPresetToDelete": "Select a preset to delete",
+      "SaveFailed": "Save failed:",
+      "GenerationFailed": "Generation failed:"
+    }
+  }
 }

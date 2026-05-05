@@ -1,71 +1,237 @@
-![](https://img.shields.io/badge/Foundry-v10-informational)
-<!--- Downloads @ Latest Badge -->
-<!--- replace <user>/<repo> with your username/repository -->
-<!--- ![Latest Release Download Count](https://img.shields.io/github/downloads/<user>/<repo>/latest/module.zip) -->
+# Speghy's Fast NPC Customiser
 
-<!--- Forge Bazaar Install % Badge -->
-<!--- replace <your-module-name> with the `name` in your manifest -->
-<!--- ![Forge Installs](https://img.shields.io/badge/dynamic/json?label=Forge%20Installs&query=package.installs&suffix=%25&url=https%3A%2F%2Fforge-vtt.com%2Fapi%2Fbazaar%2Fpackage%2F<your-module-name>&colorB=4aa94a) -->
+Модуль для Foundry VTT, автоматизирующий кастомизацию NPC со случайными именами, внешностью, характером, валютой и снаряжением на основе ваших rollable-таблиц.
 
+---
 
-# How to use this Template to create a versioned Release
+## Совместимость
 
-1. Open your repository's releases page.
+- **Foundry VTT:** v11 – v13
+- **D&D 5e:** 2.0.0+
 
-![Where to click to open repository releases.](https://user-images.githubusercontent.com/7644614/93409301-9fd25080-f864-11ea-9e0c-bdd09e4418e4.png)
+---
 
-2. Click "Draft a new release"
+## Языки
 
-![Draft a new release button.](https://user-images.githubusercontent.com/7644614/93409364-c1333c80-f864-11ea-89f1-abfcb18a8d9f.png)
+🇷🇺 Русский · 🇬🇧 English
 
-3. Fill out the release version as the tag name.
+Модуль автоматически использует язык, выбранный в Foundry VTT.
 
-If you want to add details at this stage you can, or you can always come back later and edit them.
+---
 
-![Release Creation Form](https://user-images.githubusercontent.com/7644614/93409543-225b1000-f865-11ea-9a19-f1906a724421.png)
+## Возможности
 
-4. Hit submit.
+- 🎲 **Кастомизация NPC** — имя, внешность, характер, валюта и снаряжение
+- 📋 **Любые rollable-таблицы** — поиск по UUID, ID или названию
+- 💾 **Пресеты** — сохраняйте и загружайте наборы таблиц для разных типов NPC
+- 💰 **Генерация валюты** — золото, серебро и медь сразу в инвентарь NPC
+- ⚔️ **Генерация лута** — предметы из таблиц добавляются NPC
+- 🖼️ **Сохранение в актёры** — копия NPC сохраняется в список актёров с артом токена и правильной привязкой
+- ⚙️ **Гибкие настройки** — видимость кнопок, режим «только для GM»
 
-5. Wait a few minutes.
+---
 
-A Github Action will run to populate the `module.json` and `module.zip` with the correct urls that you can then use to distribute this release. You can check on its status in the "Actions" tab.
+## Как использовать
 
-![Actions Tab](https://user-images.githubusercontent.com/7644614/93409820-c1800780-f865-11ea-8c6b-c3792e35e0c8.png)
+### 1. Создайте NPC со случайным токеном
 
-6. Grab the module.json url from the release's details page.
+- Откройте вкладку **Actors** и создайте нового NPC
+- Нажмите **Prototype Token**
 
-![image](https://user-images.githubusercontent.com/7644614/93409960-10c63800-f866-11ea-83f6-270cc5d10b71.png)
+  ![Prototype Token](images/prototype_token.png)
 
-This `module.json` will only ever point at this release's `module.zip`, making it useful for sharing a specific version for compatibility purposes.
+- Вместо конкретного изображения укажите **путь с маской** к папке с токенами (например, `Commonerfemale*`)
+- Включите чекбокс **Randomize Wildcard Image**
 
-7. You can use the url `https://github.com/<user>/<repo>/releases/latest/download/module.json` to refer to the manifest.
+  ![Random token](images/random_token.png)
 
-This is the url you want to use to install the module typically, as it will get updated automatically.
+### 2. Разместите NPC на сцене
 
-# How to List Your Releases on Package Admin
+Перетащите NPC на сцену — он получит случайный токен.  
+Нажмите ПКМ по токену, в **левой колонке** HUD нажмите иконку 🎲 (d20).
 
-To request a package listing for your first release, go to the [Package Submission Form](https://foundryvtt.com/packages/submit) (accessible via a link at the bottom of the "[Systems and Modules](https://foundryvtt.com/packages/)" page on the Foundry website).
+  ![Token HUD](images/drag_token.png)
 
-Fill in the form. "Package Name" must match the name in the module manifest.  Package Title will be the display name for the package.  Package URL should be your repo URL.
-![image](https://user-images.githubusercontent.com/36359784/120664263-b49e5500-c482-11eb-9126-af7006389903.png)
+### 3. Настройте генерацию
 
+Откроется окно с секциями:
 
-One of the Foundry staff will typically get back to you with an approval or any further questions within a few days, and give you access to the package admin pages.
+- 🏷️ **Таблицы имён**
+- 👁️ **Таблицы внешности** (с префиксами, например «Глаза:»)
+- 🎭 **Таблицы характера**
+- 💰 **Валюта** — мин/макс диапазоны для золота, серебра, меди
+- ⚔️ **Таблицы снаряжения** — с настройкой количества бросков
 
-Once you have access to the [module admin page](https://foundryvtt.com/admin/packages/package/), you can release a new version by going into the page for your module, scrolling to the bottom, and filling in a new Package Version.
+Вставьте UUID таблиц в поля. Чтобы скопировать UUID таблицы:
 
-When listing a new version, Version should be the version number you set above, and the Manifest URL should be the manifest __for that specific version__ (do not use /latest/ here).
-![image](https://user-images.githubusercontent.com/36359784/120664346-c4b63480-c482-11eb-9d8b-731b50d70939.png)
+  ![Copy UUID](images/copy_table_uuid.png)
 
-> ### :warning: Important :warning:
-> 
-> It is very important that you use the specific release manifest url, and not the `/latest` url here. For more details about why this is important and how Foundry Installs/Updates packages, read [this wiki article](https://foundryvtt.wiki/en/development/guides/releases-and-history).
+Используйте секцию **Пресеты** для сохранения конфигураций:
 
-Clicking "Save" in the bottom right will save the new version, which means that anyone installing your module from within Foundry will get that version, and a post will be generated in the #release-announcements channel on the official Foundry VTT Discord.
+  ![Generator](images/generator.png)
 
+### 4. Сгенерируйте NPC
 
-# FoundryVTT Module
+Нажмите **🎲 Сгенерировать всё**.
 
-Does something, probably
+NPC получит:
+- Сгенерированное имя
+- Описание внешности и характера во вкладке **Biography**
+- Валюту в инвентаре
+- Предметы из таблиц лута
 
-## Changelog
+  ![Generated](images/click_save_button.png)
+
+### 5. Сохраните NPC в актёры
+
+- ПКМ по токену → **правая колонка** HUD → иконка 💾
+
+  ![Save button](images/save_button.png)
+
+- Выберите папку и опции, нажмите **Сохранить**
+
+  ![Save dialog](images/saved_acor.png)
+
+**Результат:**
+1. Арт токена скопирован в портрет актора
+2. Создан новый актор в выбранной папке
+3. Токен на сцене привязан к новому актору
+4. NPC можно безопасно использовать в любых сценах без потери внешности
+
+---
+
+## Настройки модуля
+
+В **Configure Settings → Module Settings → Speghy's Fast NPC Customiser**:
+
+| Настройка | Описание |
+|-----------|----------|
+| **Только для GM** | Если включено, кнопки в HUD видит только Мастер |
+| **Показывать кнопку генерации** | Показать/скрыть кнопку Generate NPC |
+| **Показывать кнопку сохранения** | Показать/скрыть кнопку Save to Actors |
+
+---
+
+## Лицензия
+
+MIT
+
+---
+
+# Speghy's Fast NPC Customiser
+
+A Foundry VTT module that streamlines customising NPCs with random names, appearance, personality, currency, and gear — all from your own rollable tables.
+
+---
+
+## Compatibility
+
+- **Foundry VTT:** v11 – v13
+- **D&D 5e:** 2.0.0+
+
+---
+
+## Languages
+
+🇬🇧 English · 🇷🇺 Russian
+
+The module automatically uses the language set in Foundry VTT.
+
+---
+
+## Features
+
+- 🎲 **NPC Customisation** — name, appearance, personality, currency, and gear
+- 📋 **Any rollable tables** — search by UUID, ID, or name
+- 💾 **Presets** — save and load table configurations for different NPC types
+- 💰 **Currency generation** — gold, silver, and copper added directly to NPC inventory
+- ⚔️ **Loot generation** — items from tables added to NPCs
+- 🖼️ **Save to Actors** — copy NPCs to the Actors directory with token art and proper linking
+- ⚙️ **Flexible settings** — button visibility, GM-only mode
+
+---
+
+## How to Use
+
+### 1. Create an NPC with Random Token Art
+
+- Open the **Actors** tab and create a new NPC
+- Click **Prototype Token**
+
+  ![Prototype Token](images/prototype_token.png)
+
+- Instead of a specific image, set a **wildcard path** to a folder of token images (e.g., `Commonerfemale*`)
+- Enable the **Randomize Wildcard Image** checkbox
+
+  ![Random token](images/random_token.png)
+
+### 2. Place NPC on the Scene
+
+Drag the NPC onto the canvas — it will get a random token image.  
+Right-click the token, and in the **left column** of the Token HUD, click the 🎲 (d20) icon.
+
+  ![Token HUD](images/drag_token.png)
+
+### 3. Configure Generation
+
+The generator window opens with these sections:
+
+- 🏷️ **Name Tables**
+- 👁️ **Appearance Tables** (prefix supported, e.g., "Eyes:")
+- 🎭 **Personality Tables**
+- 💰 **Currency** — min/max ranges for gold, silver, copper
+- ⚔️ **Gear/Loot Tables** — with configurable roll count
+
+Paste table UUIDs into the fields. To copy a table UUID:
+
+  ![Copy UUID](images/copy_table_uuid.png)
+
+Use the **Presets** section to save your configurations:
+
+  ![Generator](images/generator.png)
+
+### 4. Generate the NPC
+
+Click **🎲 Generate Everything**.
+
+The NPC will receive:
+- A generated name
+- Appearance and personality descriptions in the **Biography** tab
+- Currency in inventory
+- Items from loot tables
+
+  ![Generated](images/click_save_button.png)
+
+### 5. Save NPC to Actors
+
+- Right-click token → **right column** of Token HUD → 💾 icon
+
+  ![Save button](images/save_button.png)
+
+- Choose a folder and options, click **Save**
+
+  ![Save dialog](images/saved_acor.png)
+
+**Result:**
+1. Token art copied to actor portrait
+2. New actor created in selected folder
+3. Scene token linked to the new actor
+4. NPC is now safe to use in any scene without losing its appearance
+
+---
+
+## Module Settings
+
+In **Configure Settings → Module Settings → Speghy's Fast NPC Customiser**:
+
+| Setting | Description |
+|---------|-------------|
+| **GM Only** | If enabled, only the GM sees the buttons in the Token HUD |
+| **Show Generate Button** | Show/hide the Generate NPC button |
+| **Show Save Button** | Show/hide the Save to Actors button |
+
+---
+
+## License
+
+MIT

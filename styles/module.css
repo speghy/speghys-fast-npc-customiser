@@ -1,0 +1,269 @@
+/* ============================================ */
+/*   SPEIGHY'S NPC GENERATOR                     */
+/* ============================================ */
+
+/* ---------- HUD Buttons ---------- */
+.npc-gen-btn,
+.npc-save-btn {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+}
+
+.npc-gen-btn i,
+.npc-save-btn i {
+  font-size: 16px;
+  line-height: 1;
+}
+
+/* ---------- Dialog ---------- */
+.npc-gen-dialog {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: #1a1a1a;
+}
+.npc-gen-dialog #new-preset-name {
+  min-width: 150px;
+}
+.npc-gen-dialog .section {
+  padding: 12px;
+  background: #252525;
+  border: 1px solid #4a4a4a;
+  border-radius: 4px;
+}
+
+.npc-gen-dialog .section h3 {
+  color: #ffd966;
+  font-size: 14px;
+  margin: 0 0 12px 0;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #4a4a4a;
+}
+
+.npc-gen-dialog .form-group {
+  margin-bottom: 10px;
+}
+
+.npc-gen-dialog .form-group label {
+  display: block;
+  margin-bottom: 4px;
+  color: #bbb;
+  font-size: 12px;
+}
+
+.npc-gen-dialog .form-group label.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+  cursor: pointer;
+  color: #ccc;
+}
+
+.npc-gen-dialog .table-row {
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.npc-gen-dialog input,
+.npc-gen-dialog select {
+  padding: 6px 8px;
+  border-radius: 4px;
+  border: 1px solid #555;
+  background: #2a2a2a;
+  color: #f0f0f0;
+  font-size: 12px;
+  flex: 1;
+}
+
+.npc-gen-dialog input:focus,
+.npc-gen-dialog select:focus {
+  border-color: #ffd966;
+  background: #333;
+  outline: none;
+  box-shadow: 0 0 4px rgba(255, 217, 102, 0.3);
+}
+
+.npc-gen-dialog input::placeholder {
+  color: #777;
+}
+
+.npc-gen-dialog input[type="checkbox"] {
+  flex: none;
+  width: auto;
+  margin: 0;
+  accent-color: #ffd966;
+}
+
+.npc-gen-dialog input[type="number"] {
+  width: 70px;
+  flex: none;
+}
+
+.npc-gen-dialog .roll-input {
+  width: 60px;
+}
+
+.npc-gen-dialog .currency-row {
+  margin-bottom: 8px;
+  padding: 8px;
+  background: #2a2a2a;
+  border: 1px solid #444;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.npc-gen-dialog .currency-row label {
+  min-width: 100px;
+  color: #bbb;
+  font-size: 12px;
+}
+
+.npc-gen-dialog .target-npc {
+  background: #252528;
+  padding: 10px 12px;
+  border-radius: 4px;
+  border-left: 3px solid #ffd966;
+  color: #e0e0e0;
+  font-size: 13px;
+}
+
+.npc-gen-dialog .currency-row span {
+  color: #f0f0f0;
+}
+
+.npc-gen-dialog .table-row label {
+  color: #f0f0f0;
+  font-size: 12px;
+  white-space: nowrap;
+}
+/* Buttons */
+.npc-gen-dialog button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  height: 2.25rem;
+  padding: 0 12px;
+  font-size: 12px;
+  color: #e0e0e0;
+  background: #333;
+  border: 1px solid #555;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.npc-gen-dialog button:hover {
+  color: #fff;
+  background: #444;
+  border-color: #777;
+}
+
+.npc-gen-dialog .add-table-btn {
+  color: #aaffaa;
+  border-color: #4a7a4a;
+}
+
+.npc-gen-dialog .add-table-btn:hover {
+  color: #fff;
+  background: #3a5a3a;
+  border-color: #6aaa6a;
+}
+
+.npc-gen-dialog .remove-row {
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  flex: none;
+  color: #ffaaaa;
+  border-color: #7a4a4a;
+}
+
+.npc-gen-dialog .remove-row:hover {
+  color: #fff;
+  background: #5a3a3a;
+  border-color: #aa6a6a;
+}
+
+.npc-gen-dialog .remove-row:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.npc-gen-dialog .generate-btn {
+  width: 100%;
+  height: 2.75rem;
+  font-size: 14px;
+  font-weight: bold;
+  color: #aaffaa;
+  background: #2a3a2a;
+  border: 1px solid #4a7a4a;
+}
+
+.npc-gen-dialog .generate-btn:hover {
+  color: #fff;
+  background: #3a5a3a;
+  border-color: #6aaa6a;
+}
+/* Checkboxes */
+.npc-gen-dialog .checkboxes-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.npc-gen-dialog .checkboxes-row .checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  background: #2a2a2a;
+  border: 1px solid #555;
+  border-radius: 4px;
+  cursor: pointer;
+  color: #ccc;
+  font-size: 12px;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.npc-gen-dialog .checkboxes-row .checkbox-label:hover {
+  background: #333;
+  border-color: #ffd966;
+}
+
+.npc-gen-dialog .checkboxes-row .checkbox-label input[type="checkbox"] {
+  flex: none;
+  width: auto;
+  margin: 0;
+  accent-color: #ffd966;
+}
+
+.npc-gen-dialog .checkboxes-row .checkbox-label span {
+  color: #ccc;
+}
+
+.npc-gen-dialog select option {
+  background: #252525;
+  color: #f0f0f0;
+}
+
+.npc-gen-dialog select::-webkit-scrollbar {
+  width: 8px;
+}
+
+.npc-gen-dialog select::-webkit-scrollbar-track {
+  background: #1a1a1a;
+}
+
+.npc-gen-dialog select::-webkit-scrollbar-thumb {
+  background: #555;
+  border-radius: 4px;
+}

@@ -1,0 +1,76 @@
+{
+  "NPCGEN": {
+    "Settings": {
+      "GMOnly": {
+        "Name": "Только для GM",
+        "Hint": "Кнопки генератора NPC в HUD токена видит и может использовать только Мастер."
+      },
+      "ShowGenerateButton": {
+        "Name": "Показывать кнопку генерации",
+        "Hint": "Показывать кнопку Generate NPC в HUD токена."
+      },
+      "ShowSaveButton": {
+        "Name": "Показывать кнопку сохранения",
+        "Hint": "Показывать кнопку Save to Actors в HUD токена."
+      },
+      "Language": {
+        "Name": "Язык",
+        "Hint": "Выберите язык для форм и уведомлений генератора NPC.",
+        "Auto": "Авто (язык системы)",
+        "En": "Английский",
+        "Ru": "Русский"
+      }
+    },
+    "Form": {
+      "Title": "Генератор NPC",
+      "TargetNPC": "Целевой NPC:",
+      "Presets": "Пресеты",
+      "LoadPreset": "Загрузить пресет:",
+      "SelectPreset": "-- Выберите пресет --",
+      "SavePreset": "Сохранить как пресет:",
+      "PresetName": "Имя пресета",
+      "LoadBtn": "Загрузить",
+      "SaveBtn": "Сохранить",
+      "DeleteBtn": "Удалить",
+      "NameTables": "Таблицы имён",
+      "AppearanceTables": "Таблицы внешности",
+      "PersonalityTables": "Таблицы характера",
+      "Currency": "Валюта",
+      "Gold": "Золото (GP)",
+      "Silver": "Серебро (SP)",
+      "Copper": "Медь (CP)",
+      "GearTables": "Таблицы снаряжения",
+      "Rolls": "Бросков:",
+      "AddTable": "+ Добавить таблицу",
+      "GenerateBtn": "Сгенерировать всё",
+      "PrefixPlaceholder": "Префикс (напр. Глаза:)",
+      "TablePlaceholder": "UUID/ID/Название таблицы",
+      "BioAppearance": "Внешность",
+      "BioPersonality": "Характер"
+    },
+    "SaveDialog": {
+      "Title": "Сохранить NPC в актёры",
+      "Folder": "Папка:",
+      "RootFolder": "-- Корень (без папки) --",
+      "CopyTokenArt": "Скопировать изображение токена",
+      "UpdatePrototype": "Обновить прототип токена",
+      "LinkToken": "Привязать токен к новому актору",
+      "SaveBtn": "Сохранить",
+      "Cancel": "Отмена"
+    },
+    "Notifications": {
+      "Generated": "сгенерирован!",
+      "Saved": "сохранён в актёры!",
+      "CurrencyAdded": "Валюта:",
+      "ItemsAdded": "предметов добавлено",
+      "PresetSaved": "Пресет сохранён!",
+      "PresetLoaded": "Пресет загружен!",
+      "PresetDeleted": "Пресет удалён!",
+      "SelectPresetToLoad": "Выберите пресет для загрузки",
+      "EnterPresetName": "Введите имя пресета",
+      "SelectPresetToDelete": "Выберите пресет для удаления",
+      "SaveFailed": "Ошибка сохранения:",
+      "GenerationFailed": "Ошибка генерации:"
+    }
+  }
+}

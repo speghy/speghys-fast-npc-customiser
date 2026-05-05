@@ -1,29 +1,34 @@
 {
-  "id": "module",
-  "title": "New Module",
-  "description": "",
+  "id": "speghys-fast-npc-customiser",
+  "title": "Speghy's Fast NPC Customiser",
+  "description": "A comprehensive NPC generator for Foundry VTT. Generate names, appearances, personality traits, gear, and currency with customizable roll tables. Supports all table types - by UUID, ID, or name.",
   "version": "#{VERSION}#",
   "library": "false",
   "manifestPlusVersion": "1.2.0",
   "compatibility": {
-    "minimum": 10,
-    "verified": 10,
-    "maximum": 11
+    "minimum": "11",
+    "verified": "13",
+    "maximum": "13"
   },
   "authors": [
     {
-      "name": "The League of Extraordinary FVTT Developers",
-      "url": "https://github.com/League-of-Foundry-Developers",
-      "discord": "discordID#0001"
+      "name": "Speghy",
+      "discord": "your-discord#0000"
     }
   ],
   "relationships": {
-    "systems": [],
+    "systems": [
+      {
+        "id": "dnd5e",
+        "type": "system",
+        "compatibility": {
+          "minimum": "2.0.0"
+        }
+      }
+    ],
     "requires": []
   },
-  "esmodules": [
-    "scripts/module.js"
-  ],
+  "esmodules": ["main.js"],
   "scripts": [
     "scripts/lib/lib.js"
   ],
@@ -35,6 +40,11 @@
       "lang": "en",
       "name": "English",
       "path": "languages/en.json"
+    },
+    {
+      "lang": "ru",
+      "name": "Русский",
+      "path": "languages/ru.json"
     }
   ],
   "url": "#{URL}#",
