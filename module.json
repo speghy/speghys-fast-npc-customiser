@@ -3,17 +3,13 @@
   "title": "Speghy's Fast NPC Customiser",
   "description": "A comprehensive NPC generator for Foundry VTT. Generate names, appearances, personality traits, gear, and currency with customizable roll tables. Supports all table types - by UUID, ID, or name.",
   "version": "#{VERSION}#",
-  "library": "false",
-  "manifestPlusVersion": "1.2.0",
   "compatibility": {
     "minimum": "11",
-    "verified": "13",
-    "maximum": "13"
+    "verified": "13"
   },
   "authors": [
     {
-      "name": "Speghy",
-      "discord": "your-discord#0000"
+      "name": "Speghy"
     }
   ],
   "relationships": {
@@ -25,16 +21,10 @@
           "minimum": "2.0.0"
         }
       }
-    ],
-    "requires": []
+    ]
   },
   "esmodules": ["main.js"],
-  "scripts": [
-    "scripts/lib/lib.js"
-  ],
-  "styles": [
-    "styles/module.css"
-  ],
+  "styles": ["styles/module.css"],
   "languages": [
     {
       "lang": "en",
@@ -51,11 +41,5 @@
   "manifest": "#{MANIFEST}#",
   "download": "#{DOWNLOAD}#",
   "license": "LICENSE",
-  "readme": "README.md",
-  "media": [
-    {
-      "type": "icon",
-      "url": "https://avatars2.githubusercontent.com/u/71292812?s=400&u=ccdb4eeb7abf551ca8f314e5a9bfd0479a4d3d41&v=4"
-    }
-  ]
+  "readme": "README.md"
 }

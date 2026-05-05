@@ -85,12 +85,9 @@ NPC получит:
 ### 5. Сохраните NPC в актёры
 
 - ПКМ по токену → **правая колонка** HUD → иконка 💾
-
-  ![Save button](images/save_button.png)
-
 - Выберите папку и опции, нажмите **Сохранить**
 
-  ![Save dialog](images/saved_acor.png)
+  ![Save dialog](images/saved_actor.png)
 
 **Результат:**
 1. Арт токена скопирован в портрет актора
@@ -205,12 +202,9 @@ The NPC will receive:
 ### 5. Save NPC to Actors
 
 - Right-click token → **right column** of Token HUD → 💾 icon
-
-  ![Save button](images/save_button.png)
-
 - Choose a folder and options, click **Save**
 
-  ![Save dialog](images/saved_acor.png)
+  ![Save dialog](images/saved_actor.png)
 
 **Result:**
 1. Token art copied to actor portrait
